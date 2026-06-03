@@ -1,0 +1,5 @@
+DATASET_PATH_PREFIX = "/app/dataset/dataset/"
+TEST_FOLDER = DATASET_PATH_PREFIX + "test_set/"
+TRAIN_FOLDER = DATASET_PATH_PREFIX + "training_set/"
+SINGLE_PREDICTION_FOLDER = DATASET_PATH_PREFIX + "single_prediction/"
+MODEL_SAVE_PATH = "/app/model/cnn_model.h5"

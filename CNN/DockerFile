@@ -1,0 +1,38 @@
+# Use Python 3.11 slim image as the base (slim version is lightweight)
+FROM python:3.11-slim
+
+# Set the working directory inside the container
+WORKDIR /app
+
+# Copy requirements.txt from local machine to container's /app directory
+COPY requirements.txt .
+
+# Install Python dependencies from requirements.txt (--no-cache reduces image size)
+RUN pip install --no-cache -r requirements.txt
+
+COPY . .
+
+CMD ["python", "-u", "-m", "app.main"]
+
+# Install debugging tools for development/debugging
+# RUN pip install --no-cache debugpy ipython pdbpp
+
+# # Install system tools for debugging and troubleshooting
+# RUN apt-get update && apt-get install -y --no-install-recommends \
+#     curl \
+#     telnet \
+#     && rm -rf /var/lib/apt/lists/*
+
+# # Copy all application files from local machine to the container
+# COPY . .
+
+# # Expose debug port for debugpy (5678 is the standard debugpy port)
+# EXPOSE 5678
+
+# # Set environment variable for debug mode (can be overridden at runtime)
+# ENV DEBUG=false
+
+# # Define the default command with debug support
+# # If DEBUG=true, container will wait for debugger connection on port 5678
+# # Usage: docker run -e DEBUG=true -p 5678:5678 <image>
+# CMD sh -c "if [ \"$DEBUG\" = \"true\" ]; then python -m debugpy.adapter --listen 0.0.0.0:5678 --wait-for-client -m app.main; else python app.main.py; fi"
