@@ -56,7 +56,7 @@ cd CNN
 docker build -t cnn-model:latest .
 
 # Run training (mount your dataset)
-docker run -v "D:\path\to\Datasets":/app/dataset cnn-model:latest
+docker run -v "D:\path\to\Datasets\Part 2 - Convolutional Neural Networks (CNN)":/app/dataset cnn-model:latest
 ```
 
 **Locally:**
@@ -264,7 +264,7 @@ docker build -t cnn-model:latest .
 Windows PowerShell:
 ```powershell
 docker run --rm `
-  -v "D:\LearningCurve\DeepLearning\Datasets\Part 2 - Convolutional Neural Networks (CNN)":/app/dataset `
+  -v "/path/to/dataset":/app/dataset `
   cnn-model:latest
 ```
 
@@ -568,7 +568,7 @@ docker run --rm cnn-model:latest
 **With dataset volume (PowerShell):**
 ```powershell
 docker run --rm `
-  -v "D:\LearningCurve\DeepLearning\Datasets\Part 2 - Convolutional Neural Networks (CNN)":/app/dataset:ro `
+  -v "D:\path\to\dataset":/app/dataset:ro `
   cnn-model:latest
 ```
 

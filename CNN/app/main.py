@@ -1,5 +1,5 @@
 import os
-from time import sleep
+import time
 import tensorflow as tf #CNN model building and training
 #For Documentation refer https://keras.io/api/
 from tensorflow.keras.preprocessing.image import ImageDataGenerator # for image augmentation
@@ -41,11 +41,8 @@ def image_augmentation():
     )
     return datagen
 
-def start():
-    #sleep(120) # Sleep for 5 seconds to allow the user to read the starting message
-    print("Starting the CNN model training...")
-    check_dependencies()
-
+def build_cnn_model():
+    time.sleep(5) # Sleep for 5 seconds to allow the user to read the message about starting model training
     #step1: Image Augmentation and Data Preparation for training and test sets
     #step1.1: Image Augmentation for training set
     train_datagen =image_augmentation()
@@ -93,25 +90,44 @@ def start():
 
     #Step4: Training and Evaluating the CNN model
     #Why validation is nedded? Validation is needed to monitor the model's performance on unseen data during training. It helps to detect overfitting (when the model performs well on training data but poorly on test data) and allows us to tune hyperparameters for better generalization.
+    #start time for training the model
+    start_time = time.time()
     cnn_model.fit(x=train_set, epochs=25, validation_data=test_set)  # Train the model for 25 epochs using the training set and validate it using the test set
+    end_time = time.time()
+    print(f"Training completed in {end_time - start_time:.2f} seconds.") # Print the time taken for training the model
     
     #Step5: Saving the trained model
     cnn_model.save(MODEL_SAVE_PATH)
 
+    training_set_class_indices = train_set.class_indices # Get the class indices from the training set
+    print(f"Class indices: {training_set_class_indices}") # Print the class indices to understand the mapping of class labels to indices (e.g., {'cats': 0, 'dogs': 1}) 
+    return cnn_model
+
+
+def start():
+    #sleep(120) # Sleep for 5 seconds to allow the user to read the starting message
+    print("Starting the CNN model training...")
+    check_dependencies()
+    #check if the model is already trained and saved, if yes then skip the training and directly go to prediction
+    if os.path.exists(MODEL_SAVE_PATH):
+        print("Model already exists. Skipping training and going to prediction...")
+        # Load the pre-trained model
+        cnn_model = tf.keras.models.load_model(MODEL_SAVE_PATH)
+    else:
+        cnn_model = build_cnn_model()
+
     #Step6: Making a single prediction using the trained model
-    test_image = image.load_img(SINGLE_PREDICTION_FOLDER + "cat_or_dog_1.jpg", target_size=(64, 64)) # Load the image to be predicted and resize it to 64x64 pixels
+    test_image = image.load_img(SINGLE_PREDICTION_FOLDER + "cat_or_dog_2.jpg", target_size=(64, 64)) # Load the image to be predicted and resize it to 64x64 pixels
     test_image = image.img_to_array(test_image) # Convert the image to a numpy array
     test_image = np.expand_dims(test_image, axis=0) # Add an extra dimension to the array to make it compatible with the model's input shape
     result = cnn_model.predict(test_image) # Make a prediction using the trained model
-    training_set_class_indices = train_set.class_indices # Get the class indices from the training set
+    
     if result[0][0] >= 0.5: # If the predicted probability is greater than or equal to 0.5, classify it as class 1 (e.g., dog)
         prediction = 'dog'
     else: # If the predicted probability is less than 0.5, classify it as class 0 (e.g., cat)
         prediction = 'cat'
 
     print(f"The predicted class for the input image is: {prediction}")
-
-
 
 
 #start the application or Entry point of the application
