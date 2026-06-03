@@ -103,6 +103,16 @@ def build_cnn_model():
     print(f"Class indices: {training_set_class_indices}") # Print the class indices to understand the mapping of class labels to indices (e.g., {'cats': 0, 'dogs': 1}) 
     return cnn_model
 
+#Step6: Making a single prediction using the trained model
+def predict_single_image(cnn_model):
+    #Step6: Making a single prediction using the trained model
+    test_image = image.load_img(SINGLE_PREDICTION_FOLDER + "cat_or_dog_5.jpg", target_size=(64, 64)) # Load the image to be predicted and resize it to 64x64 pixels
+    test_image = image.img_to_array(test_image) # Convert the image to a numpy array
+    test_image = np.expand_dims(test_image, axis=0) # Add an extra dimension to the array to make it compatible with the model's input shape
+    result = cnn_model.predict(test_image) # Make a prediction using the trained model
+
+    return result
+
 
 def start():
     #sleep(120) # Sleep for 5 seconds to allow the user to read the starting message
@@ -116,12 +126,7 @@ def start():
     else:
         cnn_model = build_cnn_model()
 
-    #Step6: Making a single prediction using the trained model
-    test_image = image.load_img(SINGLE_PREDICTION_FOLDER + "cat_or_dog_2.jpg", target_size=(64, 64)) # Load the image to be predicted and resize it to 64x64 pixels
-    test_image = image.img_to_array(test_image) # Convert the image to a numpy array
-    test_image = np.expand_dims(test_image, axis=0) # Add an extra dimension to the array to make it compatible with the model's input shape
-    result = cnn_model.predict(test_image) # Make a prediction using the trained model
-    
+    result = predict_single_image(cnn_model)    
     if result[0][0] >= 0.5: # If the predicted probability is greater than or equal to 0.5, classify it as class 1 (e.g., dog)
         prediction = 'dog'
     else: # If the predicted probability is less than 0.5, classify it as class 0 (e.g., cat)
