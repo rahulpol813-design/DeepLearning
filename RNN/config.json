@@ -1,0 +1,7 @@
+// JSON file to containg the training and testing csv data file
+
+[
+   datafolderpath: "app/dataset/"
+   traincsv: "Google_Stock_Price_Test.csv"
+   testcsv: "Google_Stock_Price_Train.csv"
+]

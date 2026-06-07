@@ -104,13 +104,15 @@ def build_cnn_model():
     return cnn_model
 
 #Step6: Making a single prediction using the trained model
-def predict_single_image(cnn_model):
+def predict_single_image(cnn_model, image_path):
     #Step6: Making a single prediction using the trained model
-    test_image = image.load_img(SINGLE_PREDICTION_FOLDER + "cat_or_dog_5.jpg", target_size=(64, 64)) # Load the image to be predicted and resize it to 64x64 pixels
-    test_image = image.img_to_array(test_image) # Convert the image to a numpy array
-    test_image = np.expand_dims(test_image, axis=0) # Add an extra dimension to the array to make it compatible with the model's input shape
-    result = cnn_model.predict(test_image) # Make a prediction using the trained model
-
+    if image_path:
+        test_image = image.load_img(image_path, target_size=(64, 64))
+    else:
+        return None
+    test_image = image.img_to_array(test_image)
+    test_image = np.expand_dims(test_image, axis=0)
+    result = cnn_model.predict(test_image)
     return result
 
 
@@ -126,13 +128,19 @@ def start():
     else:
         cnn_model = build_cnn_model()
 
-    result = predict_single_image(cnn_model)    
-    if result[0][0] >= 0.5: # If the predicted probability is greater than or equal to 0.5, classify it as class 1 (e.g., dog)
-        prediction = 'dog'
-    else: # If the predicted probability is less than 0.5, classify it as class 0 (e.g., cat)
-        prediction = 'cat'
-
-    print(f"The predicted class for the input image is: {prediction}")
+    #Read the singleprediction foolder and get list of images in the folder and make prediction for each image'
+    for filename in os.listdir(SINGLE_PREDICTION_FOLDER):
+        if filename.endswith(".jpg") or filename.endswith(".png"):
+            print(f"Making prediction for image: {filename}")
+            result = predict_single_image(cnn_model = cnn_model, image_path=os.path.join(SINGLE_PREDICTION_FOLDER, filename))
+            if result is not None and result[0][0] == 1:                
+                print(f"The predicted class for the input image is: dog")    
+            else:
+                print(f"The predicted class for the input image is: cat")   
+        else:
+            print(f"Skipping file: {filename} as it is not an image.")
+            continue
+ 
 
 
 #start the application or Entry point of the application
