@@ -3,6 +3,4 @@ Datasets/*
 venv/*
 .vscode/*
 __pycache__/*
-*.pyc
-.gitignore
 .git/*
